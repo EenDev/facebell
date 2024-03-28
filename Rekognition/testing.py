@@ -5,6 +5,7 @@ from PIL import Image
 rekognition = boto3.client('rekognition', region_name='us-east-1')
 dynamodb = boto3.client('dynamodb', region_name='us-east-1')
 
+# CHANGE IMAGE PATH TO GIVEN PATH FROM WEBSITE
 image_path = input("Enter path of the image to check: ")
 
 image = Image.open(image_path)
