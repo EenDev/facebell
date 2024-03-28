@@ -9,6 +9,7 @@ function register_faces(arg1, arg2) {
     
     // spawn new child process to call the python script
     // arg1 is img url, arg2 is name
+    // IF NOT WORKING ON OTHER SYSTEMS, TRY CHANGING 'py' to 'python'
     const python = spawn('py', ['images.py', arg1, arg2]);
     // collect data from script
     python.stdout.on('data', function (data) {
