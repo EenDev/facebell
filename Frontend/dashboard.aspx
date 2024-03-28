@@ -24,8 +24,8 @@
 
                 <div class="item-holder">
 
-                    <a class="item">DASHBOARD</a>
-                    <a class="item">FRIENDS</a>
+                    <a class="item" href="dashboard.aspx">DASHBOARD</a>
+                    <a class="item" href="friends.aspx">FRIENDS</a>
                     <a class="item">HELP</a>
                     <a class="item"><i class="fa-solid fa-gear"></i></a>
 

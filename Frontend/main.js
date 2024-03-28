@@ -12,3 +12,9 @@ document.addEventListener("DOMContentLoaded", function() {
         loginPopup.classList.remove("active");
     });
 });
+
+function closeit(){
+    alert('x');
+    let popup = document.getElementById('popup');
+    popup.style.display='none';
+}
