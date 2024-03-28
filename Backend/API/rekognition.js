@@ -12,6 +12,7 @@ function register_faces(friends) {
     
     var dataToSend;
     // spawn new child process to call the python script
+    // arg1 is img url, arg2 is name
     const python = spawn('python', ['Rekognition/images.py', arg1, arg2]);
     // collect data from script
     python.stdout.on('data', function (data) {
