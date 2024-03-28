@@ -3,16 +3,19 @@
 const express = require("express");
 const fs = require("fs");
 const jwt = require("jsonwebtoken");
+const cors = require('cors')
 require('dotenv').config();
 
 const db = require("./database.js");
 const encrypt = require("./encrypt.js");
 const rekog = require("./rekognition.js");
 
+
 //create api
 const api = express();
 //enable use of json with express
 api.use(express.json());
+api.use(cors({origin:true,credentials: true}));
 
 //account registration
 api.post("/v1/account/register", async (req, res) => {
@@ -32,7 +35,7 @@ api.post("/v1/account/register", async (req, res) => {
 
         //check if email is already in use
         if(emails.includes(req.body.email)) {
-            return res.json({message:"Email already in use."});
+            return res.json({status: "failed", message:"Email already in use."});
         }
     } catch (err) {
         console.log(err);
@@ -46,7 +49,13 @@ api.post("/v1/account/register", async (req, res) => {
     
     try {
         await db.query(`INSERT INTO accounts (email, username, password, data) VALUES (?, ?, ?, ?)`, [req.body.email, req.body.username, password, json]);
-        return res.json({message:"Account Created."});
+        
+        //create jwt and give to user
+        const token = jwt.sign({id:req.body.email}, process.env.JWT_SECRET, {expiresIn: '1h'});
+        return res.json({
+            status: "succeeded",
+            token: token
+        }); 
     } catch (err) {
         console.log(err);
         return res.sendStatus(500);
@@ -62,12 +71,18 @@ api.post("/v1/account/login", async (req, res) => {
 
         //check if account exists and if password is correct
         if(!account || !await encrypt.compare(req.body.password, account.password)) {
-            return res.json({message:"Invaild email or password."});
+            return res.json({
+                status: "failed",
+                message:"Invaild email or password."
+            });
         }
 
         //create jwt and give to user
         const token = jwt.sign({id:account.email}, process.env.JWT_SECRET, {expiresIn: '1h'});
-        return res.json({token}); 
+        return res.json({
+            status: "succeeded",
+            token: token
+        }); 
     } catch (err) {
         console.log(err);
         return res.sendStatus(500);
@@ -98,6 +113,52 @@ api.delete("/v1/account/delete", async (req, res) => {
         return res.sendStatus(500);
     }
 }); 
+
+api.post("/v1/account/authenticate", async (req, res) => {
+    try {
+        if(!req.body.email || !req.body.token) {
+            return res.sendStatus(401);
+        }
+
+        //extract email from jwt
+        const email = jwt.verify(req.body.token, process.env.JWT_SECRET).id;
+
+        //check jwt token validity 
+        if(!jwt.verify(req.body.token, process.env.JWT_SECRET) || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+        
+        return res.sendStatus(200);
+    } catch (err) { 
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
+api.post("/v1/rekognition/initialize", async (req, res) => {
+    try {
+        if(!req.body.email || !req.body.token) {
+            return res.sendStatus(401);
+        }
+
+        //extract email from jwt
+        const email = jwt.verify(req.body.token, process.env.JWT_SECRET).id;
+
+        //check jwt token validity 
+        if(!jwt.verify(req.body.token, process.env.JWT_SECRET) || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        const results = await db.query('SELECT data FROM accounts WHERE email = ?', [req.body.email]);
+        
+        
+        return res.sendStatus(200);
+    } catch (err) { 
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
 
 /*  add friends to an account
 *
