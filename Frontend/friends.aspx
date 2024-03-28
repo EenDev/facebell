@@ -56,51 +56,51 @@
                         <table id="table" name="table" runat="server">
                             <tr class="thead">
                                 <td>NAME</td>
-                                <td>IMAGE</td>
+                                <td>REMOVE</td>
                             </tr>
                             <tr>
                                 <td>KABEER MAKKAR</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>ARSHIA SHIRANIAN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>IAN BOWDEN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>SIVAN XU</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>DECLAN SMITH</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr class="thead">
                                 <td>NAME</td>
-                                <td>IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>KABEER MAKKAR</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>ARSHIA SHIRANIAN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>IAN BOWDEN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>SIVAN XU</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>DECLAN SMITH</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                         </table>
                     </div>

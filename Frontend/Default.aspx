@@ -1,11 +1,12 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="FaceBell.Default" %>
 
 <!DOCTYPE html>
+
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>FACEBELL</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="signin.js" type="text/javascript"></script>
+    <script src="default.js" type="text/javascript"></script>
     <link href="styles/default.css" type="text/css" rel="stylesheet" />
 </head>
 <body>
@@ -35,27 +36,9 @@
                 </div>
 
                 <div class="button-holder">
-                    <a class="button" href="dashboard.aspx">SIGN UP</a>
-                    <button id="show-login">Already have an account?</button>
+                    <a class="button" href="dashboard.aspx" href="dashboard.aspx">SIGN UP</a>
                 </div>
 
-                <div class="popup">
-                    <div id="popup" class="close-btn" onclick="closeit()">&times;</div>
-                    <div class="form">
-                        <h2> Log in </h2>
-                        <div class="form-element">
-                            <label for="email">Email</label>
-                            <input type="text" id="email" placeholder="Enter Email">
-                        </div>
-                        <div class="form-element">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" placeholder="Enter password">
-                        </div>
-                        <div class="form-element">
-                            <button>Sign in</button>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </form>
