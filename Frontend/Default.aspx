@@ -39,6 +39,10 @@
                     <a class="button" href="dashboard.aspx" href="dashboard.aspx">SiGN UP</a>
                 </div>
 
+                <div class="button-holder">
+                    <a class="text" href="signin.html">ALREADY A USER?</a>
+                </div>
+
             </div>
         </div>
     </form>
