@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="friends.aspx.cs" Inherits="FaceBell.friends" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="settings.aspx.cs" Inherits="FaceBell.friends" %>
 
 <!DOCTYPE html>
 
@@ -23,7 +23,8 @@
                 <div class="item-holder">
                     <a class="item" href="dashboard.aspx">DASHBOARD</a>
                     <a class="item" href="friends.aspx">FRIENDS</a>
-                    <a class="item">HELP</a>
+                    <a class="item" href="help.aspx">HELP</a>
+                    <a class="item" href="settings.aspx"><i class="fa-solid fa-gear"></i></a>
                 </div>
 
             </div>
