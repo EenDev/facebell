@@ -1,19 +1,27 @@
 import boto3
 
-s3 = boto3.resource('s3')
+# ARG1 IS IMG URL, ARG2 IS NAME OF IMAGE
+def uploadImage(arg1, arg2):
+      
+      s3 = boto3.resource('s3')
 
-# Get list of objects for indexing
-images=[('image1.jpg','Sivan Xu'),
-      ('image2.jpg','Sivan Xu'),
-      ('image3.jpg','Bill Gates'),
-      ('image4.jpg','Bill Gates'),
-      ('image5.jpg','Sundar Pichai'),
-      ('image6.jpg','Sundar Pichai')
-      ]
+      # Get list of objects for indexing
+      images=[arg1,arg2]
 
-# Iterate through list to upload objects to S3   
-for image in images:
-    file = open(image[0],'rb')
-    object = s3.Object('apsc103images','index/'+ image[0])
-    ret = object.put(Body=file,
-                    Metadata={'FullName':image[1]})
+     
+      # code to upload image from images array to s3 bucket (amazon database)      
+      file = open(images[0],'rb')
+      object = s3.Object('apsc103images','index/'+ images[0])
+      ret = object.put(Body=file,
+      Metadata={'FullName':images[1]})
+      # test if successful
+      print("python has run on website")
+      
+      # DEPRECATED CODE COULD BE USED IF SEVERAL IMAGES NEEDS TO BE UPLOADED TO S3 BUCKET
+      # for image in images:
+      #       file = open(image[0],'rb')
+      #       object = s3.Object('apsc103images','index/'+ image[0])
+      #       ret = object.put(Body=file,
+      #                         Metadata={'FullName':image[1]})
+            
+      #       print("python script has run on the website")

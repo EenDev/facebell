@@ -150,7 +150,7 @@ api.post("/v1/rekognition/initialize", async (req, res) => {
         }
 
         const results = await db.query('SELECT data FROM accounts WHERE email = ?', [req.body.email]);
-        
+        const json = JSON.parse(data[0].data);  
         
         return res.sendStatus(200);
     } catch (err) { 
