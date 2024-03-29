@@ -1,0 +1,184 @@
+@font-face {
+    font-family: 'myFont';
+    src: url('styles/BebasNeue-Regular.ttf');
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(3, 72, 124, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: white;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: skyblue;
+    }
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+* {
+    transition: all 0.1s ease-in-out;
+    user-select: none;
+    font-family: Helvetica, sans-serif;
+    font-family: myFont;
+    letter-spacing: 1px;
+}
+
+.menu {
+    height: 100px;
+    width: 100%;
+    background-color: transparent;
+    display: flex;
+    border-bottom: 5px solid rgba(3, 72, 124, 0.8);
+}
+
+/* FACEBELL div */
+.title {
+    width: 200px;
+    height: 100%;
+    background-color: transparent;
+    padding: 0.1px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+    .title:hover {
+        color: rgba(3, 72, 124, 0.8);
+    }
+
+/* FACEBELL */    
+.header {
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    font-size: 30px;
+    margin-top: 25px;
+}
+
+/* time */
+.text {
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    font-size: 15px;
+}
+
+/*Rest of the menu other than title*/
+.item-holder {
+    width: calc(100% - 205px);
+    height: 100px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Menu sections */
+.item {
+    margin: 9%;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 25px;
+    color: black;
+}
+
+    .item:nth-child(4) {
+        border-bottom: 2px solid rgba(3, 72, 124, 0.8);
+        padding-bottom: 2px;
+    }
+
+    .item:hover {
+        border-bottom: 5px solid rgba(3, 72, 124, 0.8);
+        padding-bottom: 2px;
+        color: rgba(3, 72, 124, 0.8);
+    }
+
+    .item:nth-child(4) {
+        font-size: 22px;
+    }
+
+/* section that has both the containers */
+.section {
+    width: 200%;
+    background-color: transparent;
+    height: 598px;
+    padding: 15px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* all text in container */
+.part {
+    width: 100vh;
+    height: 100%;
+    margin: 0 auto;
+    border-radius: 25px;
+    background-color: rgb(240 240 240);
+    color: black;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+    .part:hover {
+        color: red;
+    }
+
+/* left container */    
+.header1 {
+    margin: auto;
+    width: 100%;
+    text-align: center;
+}
+
+.container {
+    width:fit-content;
+    margin: 0 auto;
+}
+
+.button {
+    width: 200px;
+    height: 50px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: none;
+    background-color: rgba(3, 72, 124, 0.8);
+    color: white;
+    font-weight: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    margin: auto;
+}
+
+    .button:hover {
+        background-color: red;
+        color: black;
+        border: 2px solid #03487c;
+    }
+
+.textbox {
+    display: block;
+    margin: auto;
+    margin-top: 15px;
+    width: 90%;
+    height: 25px;
+    border-radius: 20px;
+    border: 1px solid #03487c;
+    padding: 10px;
+}
