@@ -48,59 +48,28 @@
                     </div>
                 </div>
 
-                <div class="part">
-                    <h1 style="width:100%;text-align:center">FRIENDS LIST</h1>
-                    <div class="table-wrapper">
-                        <table id="table" name="table" runat="server">
-                            <tr class="thead">
-                                <td>NAME</td>
-                                <td>REMOVE</td>
-                            </tr>
-                            <tr>
-                                <td>KABEER MAKKAR</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>ARSHIA SHIRANIAN</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>IAN BOWDEN</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>SIVAN XU</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>DECLAN SMITH</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr class="thead">
-                                <td>NAME</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>KABEER MAKKAR</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>ARSHIA SHIRANIAN</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>IAN BOWDEN</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>SIVAN XU</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>DECLAN SMITH</td>
-                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
-                            </tr>
-                        </table>
+                <a class="item" href="dashboard.html">DASHBOARD</a>
+                <a class="item" href="friends.html">FRIENDS</a>
+                <a class="item" href="help.aspx">HELP</a>
+                <a class="item" href="settings.aspx"><i class="fa-solid fa-gear"></i></a>
+
+
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="part">
+                <h1 id="header1" class="header1" style="margin-bottom: 10px; margin-top: 80px">ADD FRIENDS</h1>
+                <h2 class="header1" style="margin-bottom: 20px;">DRAG AND DROP PICTURE(S) OF YOUR FRIEND</h2>
+                <div class="container">
+                    <div class="image-upload-section">
+                        <input type="file" id="fileInput" style="display: none" accept="image/*">
+                        <label for="fileInput" class="custom-file-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>&nbsp Choose Image
+                        </label>
+                        <div id="imagePreview"></div>
+                        <a class="button">SUBMIT</a>
                     </div>
                 </div>
             </div>

@@ -113,7 +113,7 @@ html, body {
 
 /* section that has both the containers */
 .section {
-    width: 200%;
+    width: 100%;
     background-color: transparent;
     height: 598px;
     padding: 15px;
