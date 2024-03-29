@@ -30,13 +30,13 @@
 
                 <div class="checkbox-holder">
                     <input class="checkbox" type="checkbox" id="agree"/>
-                    <label class="text" for="accept">I READ AND AGREE TO THE TERMS</label><br />
+                    <label class="text" for="accept">I READ AND AGREE TO THE TERMS AND SERVICES</label><br />
                     <input class="checkbox" type="checkbox" id="optin"/>
                     <label class="text" for="optin">OPT IN FOR EMAIL UPDATES</label><br />
                 </div>
 
                 <div class="button-holder">
-                    <a class="button" href="dashboard.aspx" href="dashboard.aspx">SIGN UP</a>
+                    <a class="button" href="dashboard.aspx" href="dashboard.aspx">SiGN UP</a>
                 </div>
 
             </div>
