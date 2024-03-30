@@ -3,8 +3,8 @@ import io
 import sys
 from PIL import Image
 
-rekognition = boto3.client('rekognition', region_name='us-east-1',aws_access_key_id="***REMOVED***", aws_secret_access_key= "***REMOVED***")
-dynamodb = boto3.client('dynamodb', region_name='us-east-1',aws_access_key_id="***REMOVED***", aws_secret_access_key= "***REMOVED***")
+rekognition = boto3.client('rekognition', region_name='us-east-1',aws_access_key_id="", aws_secret_access_key= "")
+dynamodb = boto3.client('dynamodb', region_name='us-east-1',aws_access_key_id="", aws_secret_access_key= "")
 
 # CHANGE IMAGE PATH TO GIVEN PATH FROM WEBSITE
 image_path = sys.argv[1]

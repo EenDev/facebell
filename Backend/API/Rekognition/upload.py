@@ -4,7 +4,7 @@ import sys
 # ARG1 IS IMG URL, ARG2 IS NAME OF IMAGE
 def uploadImage(arg1, arg2):
       
-      s3 = boto3.resource('s3',aws_access_key_id="***REMOVED***", aws_secret_access_key= "***REMOVED***")
+      s3 = boto3.resource('s3',aws_access_key_id="", aws_secret_access_key= "")
 
       # Get list of objects for indexing
       images=[arg1,arg2]
