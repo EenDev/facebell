@@ -34,7 +34,7 @@ html, body {
     user-select: none;
     font-family: Helvetica, sans-serif;
     font-family: myFont;
-    letter-spacing:1px;
+    letter-spacing: 1px;
 }
 
 .menu {
@@ -88,7 +88,7 @@ html, body {
     text-decoration: none;
     font-weight: 700;
     font-size: 25px;
-    color:black;
+    color: black;
 }
 
     .item:nth-child(2) {
@@ -140,7 +140,7 @@ html, body {
 
 .container {
     width: 400px;
-    margin:auto;
+    margin: auto;
 }
 
 .image-upload-section {
@@ -188,7 +188,7 @@ html, body {
     justify-content: center;
     align-items: center;
     text-decoration: none;
-    margin:auto;
+    margin: auto;
 }
 
     .button:hover {
@@ -223,6 +223,25 @@ tr:nth-child(even) {
 table, th, td {
     border: 1px solid #ddd;
 }
+
+.button2 {
+    width: 35px;
+    height: 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    margin: auto;
+}
+
+    .button2:hover {
+        color: red;
+    }
 
 tr:hover {
     background-color: rgba(3, 72, 124, 0.8);

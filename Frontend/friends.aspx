@@ -26,9 +26,8 @@
 
                     <a class="item" href="dashboard.aspx">DASHBOARD</a>
                     <a class="item" href="friends.aspx">FRIENDS</a>
-                    <a class="item">HELP</a>
-                    <a class="item"><i class="fa-solid fa-gear"></i></a>
-
+                    <a class="item" href="help.aspx">HELP</a>
+                    <a class="item" href="settings.aspx"><i class="fa-solid fa-gear"></i></a>
 
                 </div>
 
@@ -56,51 +55,51 @@
                         <table id="table" name="table" runat="server">
                             <tr class="thead">
                                 <td>NAME</td>
-                                <td>IMAGE</td>
+                                <td>REMOVE</td>
                             </tr>
                             <tr>
                                 <td>KABEER MAKKAR</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>ARSHIA SHIRANIAN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>IAN BOWDEN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>SIVAN XU</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>DECLAN SMITH</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr class="thead">
                                 <td>NAME</td>
-                                <td>IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>KABEER MAKKAR</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>ARSHIA SHIRANIAN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>IAN BOWDEN</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>SIVAN XU</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                             <tr>
                                 <td>DECLAN SMITH</td>
-                                <td>*IMAGE</td>
+                                <td><a class="button2"><i class="fa-regular fa-circle-xmark"></i></a></td>
                             </tr>
                         </table>
                     </div>

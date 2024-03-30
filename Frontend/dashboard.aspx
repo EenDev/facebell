@@ -26,8 +26,8 @@
 
                     <a class="item" href="dashboard.aspx">DASHBOARD</a>
                     <a class="item" href="friends.aspx">FRIENDS</a>
-                    <a class="item">HELP</a>
-                    <a class="item"><i class="fa-solid fa-gear"></i></a>
+                    <a class="item" href="help.aspx">HELP</a>
+                    <a class="item" href="settings.aspx"><i class="fa-solid fa-gear"></i></a>
 
 
                 </div>
