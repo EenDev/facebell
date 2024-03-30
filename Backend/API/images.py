@@ -6,7 +6,7 @@ def uploadImage(arg1, arg2):
       s3 = boto3.resource('s3')
 
       # Get list of objects for indexing
-      images=[arg1,arg2]
+      images=[(arg1,arg2)]
 
      
       # code to upload image from images array to s3 bucket (amazon database)      
