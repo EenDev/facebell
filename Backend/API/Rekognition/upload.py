@@ -1,26 +1,26 @@
 import boto3
 import sys
+import os
 
 # ARG1 IS IMG URL, ARG2 IS NAME OF IMAGE
 def uploadImage(arg1, arg2):
       
-      s3 = boto3.resource('s3',aws_access_key_id="", aws_secret_access_key= "")
+      s3 = boto3.resource('s3',aws_access_key_id=os.environ["ACCESS"], aws_secret_access_key= os.environ["SECRET"])
 
       # Get list of objects for indexing
-      images=[arg1,arg2]
-      print(images)
-
+      images=[str(arg1),str(arg2)]
      
       # code to upload image from images array to s3 bucket (amazon database)      
-      file = open(images[0],'rb')
-      object = s3.Object('apsc103images', images[0])
+      _file = open(arg1,'rb')
+      object = s3.Object('apsc103images', 'index/' + arg2)
       ret = object.put(
-            Body=file,
-            Metadata={'FullName':images[1]}
+            Body=_file,
+            Metadata={
+                  'FullName':arg1,
+                  'Path':arg1
+            }
       )
       # test if successful
-      
-      print(ret)
       sys.stdout.flush()      
       
       # DEPRECATED CODE COULD BE USED IF SEVERAL IMAGES NEEDS TO BE UPLOADED TO S3 BUCKET

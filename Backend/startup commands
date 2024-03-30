@@ -6,3 +6,10 @@ API
 
 cd facebell/Backend/API
 npm start
+
+Python
+
+cd facebell/Backen/Python
+python main.py
+
+HOW TO HOST WEBSITE ON RASPBERRY PI

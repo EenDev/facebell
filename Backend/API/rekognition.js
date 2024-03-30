@@ -6,39 +6,52 @@ const PythonShell = require('python-shell').PythonShell;
 
 
 function register_faces(arg1, arg2) {
+    try {
+        var options = {
+            mode: 'text',
+            pythonOptions: ['-u'],
+            scriptPath: './Rekognition',
+            args: [arg1, arg2]
+        };
     
-    // spawn new child process to call the python script
-    const python = spawn('python', ['Rekognition/images.py', arg1, arg2]);
-    // collect data from script
-    python.stdout.on('data', function (data) {
-    console.log('Pipe data from python script ...');
-    dataToSend = data.toString();
-    });
-    // in close event we are sure that stream from child process is closed
-    python.on('close', (code) => {
-    console.log(`child process close all stdio with code ${code}`);
-    // send data to browser
-    });
+        PythonShell.run('upload.py', options, function (err, results) {
+            if (err) 
+                throw err;
+    
+            // Results is an array consisting of messages collected during execution
+            console.log('results: %j', results);
+        }).then(messages=>{
+            // results is an array consisting of messages collected during execution
+            console.log('results: %j', messages);
+        });;
+    } catch (err) {
+        console.log(err);
+    }
+   
 }
 
 function check_face(path) {
-    var options = {
-        mode: 'text',
-        pythonOptions: ['-u'],
-        scriptPath: './Rekognition',
-        args: [path]
-    };
-
-    PythonShell.run('detect.py', options, function (err, results) {
-        if (err) 
-            throw err;
-
-        // Results is an array consisting of messages collected during execution
-        console.log('results: %j', results);
-    }).then(messages=>{
-        // results is an array consisting of messages collected during execution
-        console.log('results: %j', messages);
-    });;
+    try {
+        var options = {
+            mode: 'text',
+            pythonOptions: ['-u'],
+            scriptPath: './Rekognition',
+            args: [path]
+        };
+    
+        PythonShell.run('detect.py', options, function (err, results) {
+            if (err) 
+                throw err;
+    
+            // Results is an array consisting of messages collected during execution
+            console.log('results: %j', results);
+        }).then(messages=>{
+            // results is an array consisting of messages collected during execution
+            console.log('results: %j', messages);
+        });;
+    } catch(err) {
+        console.log(err)
+    }   
 }
 
 module.exports = {
