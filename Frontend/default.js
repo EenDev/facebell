@@ -24,6 +24,8 @@ function register() {
             localStorage.setItem('email', email);
 
             location.href = 'dashboard.html'
+        } else if (responseJson.status == "failed") {
+            alert(responseJson.message);
         }
     });
 }

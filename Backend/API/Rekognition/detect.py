@@ -1,18 +1,19 @@
 import boto3
 import io
+import sys
 from PIL import Image
 
-rekognition = boto3.client('rekognition', region_name='us-east-1')
-dynamodb = boto3.client('dynamodb', region_name='us-east-1')
+rekognition = boto3.client('rekognition', region_name='us-east-1',aws_access_key_id="***REMOVED***", aws_secret_access_key= "***REMOVED***")
+dynamodb = boto3.client('dynamodb', region_name='us-east-1',aws_access_key_id="***REMOVED***", aws_secret_access_key= "***REMOVED***")
 
 # CHANGE IMAGE PATH TO GIVEN PATH FROM WEBSITE
-image_path = input("Enter path of the image to check: ")
+image_path = sys.argv[1]
+print(image_path)
 
 image = Image.open(image_path)
 stream = io.BytesIO()
-image.save(stream,format="JPEG")
+image.save(stream,format="PNG")
 image_binary = stream.getvalue()
-
 
 response = rekognition.search_faces_by_image(
         CollectionId='faces',

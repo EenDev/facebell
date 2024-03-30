@@ -200,6 +200,7 @@ html, body {
     align-items: center;
     flex-wrap: wrap;
     font-weight:700;
+    font-size: 15px;
 }
 
 .part:nth-child(2) , .part:nth-child(4){

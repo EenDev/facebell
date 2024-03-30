@@ -14,7 +14,7 @@ const rekog = require("./rekognition.js");
 //create api
 const api = express();
 //enable use of json with express
-api.use(express.json());
+api.use(express.json({ limit: '50mb' }));
 api.use(cors({origin:true,credentials: true}));
 
 //account registration
@@ -92,6 +92,7 @@ api.post("/v1/account/login", async (req, res) => {
 //account deletion
 api.delete("/v1/account/delete", async (req, res) => {
     //verify correct email and password
+    console.log("delete request");
     try { 
         const results = await db.query("SELECT * FROM accounts WHERE email = ?", [req.body.email]);
         const account = results[0];
@@ -107,7 +108,7 @@ api.delete("/v1/account/delete", async (req, res) => {
 
     try {
         await db.query("DELETE FROM accounts WHERE email = ?", [req.body.email]);
-        return res.json({message:"Account deleted."});
+        return res.sendStatus(200);
     } catch (err) {
         console.log(err);
         return res.sendStatus(500);
@@ -125,6 +126,20 @@ api.post("/v1/account/authenticate", async (req, res) => {
 
         //check jwt token validity 
         if(!jwt.verify(req.body.token, process.env.JWT_SECRET) || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        //check database for email
+        const results = await db.query('select email from accounts');
+        
+        //creates email array from database results
+        var emails = new Array(results.length);
+        for(var i = 0; i < results.length; i++) {
+            emails[i] = results[i].email;
+        }
+
+        //check if email is already in use
+        if(!emails.includes(req.body.email)) {
             return res.sendStatus(401);
         }
         
@@ -162,7 +177,7 @@ api.post("/v1/rekognition/initialize", async (req, res) => {
 
 /*  add friends to an account
 *
-*   request requireds token, email, friend name, and path to image  
+*   request requireds token, email, friend name, and image base64  
 *
 */
 api.post("/v1/account/friend/add", async (req, res) => {
@@ -175,21 +190,24 @@ api.post("/v1/account/friend/add", async (req, res) => {
             return res.sendStatus(401);
         }
 
-        if(!fs.existsSync("./friends/" + req.body.path )) {
-            return res.sendStatus(400);
-        }
+        const path = __dirname + '\\friends\\' + req.body.name.replace(/\s+/g, '') + Math.floor(Math.random() * 10000) + '.png';
+
+        const buffer = Buffer.from(req.body.base64, "base64");
+        fs.writeFileSync(path, buffer);
 
         //read user json
         const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
         const json = JSON.parse(data[0].data);
-        
+
         //add friend to json array
-        const element = {name:req.body.name, path:req.body.path};
+        const element = {name:req.body.name, path:path};
         json.friends.push(element);
 
         //update database
         await db.query("UPDATE accounts SET data = ? WHERE email = ?", [JSON.stringify(json), req.body.email]);
     
+        rekog.register_faces(path, req.body.name);
+
         return res.sendStatus(200);
     } catch (err) {
         console.log(err);
@@ -218,13 +236,18 @@ api.delete("/v1/account/friend/remove", async (req, res) => {
         const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
         const json = JSON.parse(data[0].data);
 
+        //delete file locally
+        const deletion_friend = json.friends.filter(friend => friend.name == req.body.name);
+        for(var element in deletion_friend) {
+            fs.unlinkSync(deletion_friend[element].path);
+        }
+
         //remove friend from list
         const filtered_friends = json.friends.filter(friend => friend.name !== req.body.name);
         json.friends = filtered_friends;
 
         //update the database
         await db.query("UPDATE accounts SET data = ? WHERE email = ?", [JSON.stringify(json), req.body.email]);
-
         return res.sendStatus(200);
     } catch (err) {
         console.log(err);
@@ -237,7 +260,7 @@ api.delete("/v1/account/friend/remove", async (req, res) => {
 *   request requireds token and email
 *
 */
-api.get("/v1/account/friend/list", async (req, res) => {
+api.post("/v1/account/friend/list", async (req, res) => {
     try {
         //get id (email) from jwt
         const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)
@@ -264,6 +287,8 @@ api.get("/v1/account/friend/list", async (req, res) => {
 api.post("/v1/detected-face", async (req,res) => {
     try {
         console.log(req.body.path);
+
+        rekog.check_face(req.body.path);
         
         return res.sendStatus(200);
     } catch (err) { 

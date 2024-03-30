@@ -9,7 +9,7 @@
     <script src="https://kit.fontawesome.com/d0ae8a3991.js" crossorigin="anonymous"></script>
     <link href="friends.css" type="text/css" rel="stylesheet" />
 </head>
-<body onload="f()">
+<body>
     <form id="form1" runat="server">
         <div>
             <div class="menu">
@@ -17,7 +17,7 @@
                 <div class="title">
 
                     <h1 class="header">FACEBELL</h1>
-                    <p class="text">12:17 PM</p>
+                    <p class="text" id="time">12:17 PM</p>
 
                 </div>
 
@@ -34,7 +34,11 @@
 
             <div class="section">
                 <div class="part">
-                    <h1 id="header1" class="header1" style="margin-bottom: 10px; margin-top: 80px">ADD FRIENDS</h1>
+                    <h1 id="header1" class="header1" style="margin-bottom: 10px; margin-top: 20px">ADD FRIENDS</h1>
+                    <h2 class="header1" style="margin-bottom: 20px;">ENTER THEIR NAME</h2>
+                    <div class="input-holder" style="margin-bottom: 20px;">
+                        <input type="text" class="textbox" placeholder="FRIEND'S NAME" id="name" required>
+                    </div>
                     <h2 class="header1" style="margin-bottom: 20px;">DRAG AND DROP PICTURE(S) OF YOUR FRIEND</h2>
                     <div class="container">
                         <div class="image-upload-section">
@@ -43,33 +47,20 @@
                                 <i class="fas fa-cloud-upload-alt"></i>&nbsp Choose Image
                             </label>
                             <div id="imagePreview"></div>
-                            <a class="button">SUBMIT</a>
+                            <a class="button" onclick="add_friend()">SUBMIT</a>
                         </div>
                     </div>
                 </div>
 
-                <a class="item" href="dashboard.html">DASHBOARD</a>
-                <a class="item" href="friends.html">FRIENDS</a>
-                <a class="item" href="help.aspx">HELP</a>
-                <a class="item" href="settings.aspx"><i class="fa-solid fa-gear"></i></a>
-
-
-            </div>
-
-        </div>
-
-        <div class="section">
-            <div class="part">
-                <h1 id="header1" class="header1" style="margin-bottom: 10px; margin-top: 80px">ADD FRIENDS</h1>
-                <h2 class="header1" style="margin-bottom: 20px;">DRAG AND DROP PICTURE(S) OF YOUR FRIEND</h2>
-                <div class="container">
-                    <div class="image-upload-section">
-                        <input type="file" id="fileInput" style="display: none" accept="image/*">
-                        <label for="fileInput" class="custom-file-upload">
-                            <i class="fas fa-cloud-upload-alt"></i>&nbsp Choose Image
-                        </label>
-                        <div id="imagePreview"></div>
-                        <a class="button">SUBMIT</a>
+                <div class="part">
+                    <h1 style="width:100%;text-align:center">FRIENDS LIST</h1>
+                    <div class="table-wrapper">
+                        <table id="myTable" name="table">
+                            <tr class="thead">
+                                <td>NAME</td>
+                                <td>REMOVE</td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
             </div>

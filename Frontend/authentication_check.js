@@ -1,4 +1,15 @@
-console.log(localStorage.getItem('token'));
+function updateTime() {
+    const now = new Date();
+
+    let hour = now.getHours();
+    let minute = now.getMinutes();
+
+    let time = hour + ':' + minute
+
+    document.getElementById('time').innerText = time;
+}
+
+setInterval(updateTime, 15);
 
 let headers = new Headers();
 
@@ -14,7 +25,7 @@ fetch("http://localhost:3000/v1/account/authenticate", {
     }),
     headers: headers
 }).then((response) => {
-    if(response.status == 401) {
+    if(response.status != 200) {
         location.href = 'Default.html'
     }
 });
