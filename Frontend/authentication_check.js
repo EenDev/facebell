@@ -13,10 +13,15 @@ setInterval(updateTime, 15);
 
 let headers = new Headers();
 
-headers.append('Content-Type', 'application/json');
-headers.append('Origin','http://localhost:3000');
+let hostname = location.hostname;
 
-fetch("http://localhost:3000/v1/account/authenticate", {
+if(!hostname) 
+    hostname = "localhost"
+
+headers.append('Content-Type', 'application/json');
+headers.append('Origin',`http://${hostname}:3000`);
+
+fetch(`http://${hostname}:3000/v1/account/authenticate`, {
     method: "POST",
     mode: "cors",
     body: JSON.stringify({

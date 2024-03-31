@@ -7,8 +7,8 @@ async function connect() {
     const con = await mysql.createConnection({
         host: "localhost",
         port: 3306,
-        user: "user",
-        password: "password",
+        user: "root",
+        password: "",
         database: "facebell"
     });
 

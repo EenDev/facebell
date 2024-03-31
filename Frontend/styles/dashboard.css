@@ -82,6 +82,13 @@ html, body {
     align-items: center;
 }
 
+.table-wrapper {
+    max-height: calc(100% - 125px);
+    overflow-y: auto;
+    width: 100%;
+    margin: auto;
+}
+
 .item {
     margin: 9%;
     cursor: pointer;
@@ -145,7 +152,6 @@ html, body {
     background-color: transparent;
     width: 100%;
     margin: auto;
-    margin-top: 8px;
     height: 10%;
     display: flex;
     justify-content: center;

@@ -45,7 +45,6 @@ html, body {
     border-bottom: 5px solid rgba(3, 72, 124, 0.8);
 }
 
-/* FACEBELL div */
 .title {
     width: 200px;
     height: 100%;
@@ -59,7 +58,6 @@ html, body {
         color: rgba(3, 72, 124, 0.8);
     }
 
-/* FACEBELL */    
 .header {
     width: 100%;
     margin: auto;
@@ -68,7 +66,6 @@ html, body {
     margin-top: 25px;
 }
 
-/* time */
 .text {
     width: 100%;
     margin: auto;
@@ -76,7 +73,6 @@ html, body {
     font-size: 15px;
 }
 
-/*Rest of the menu other than title*/
 .item-holder {
     width: calc(100% - 205px);
     height: 100px;
@@ -86,7 +82,6 @@ html, body {
     align-items: center;
 }
 
-/* Menu sections */
 .item {
     margin: 9%;
     cursor: pointer;
@@ -111,7 +106,6 @@ html, body {
         font-size: 22px;
     }
 
-/* section that has both the containers */
 .section {
     width: 100%;
     background-color: transparent;
@@ -120,13 +114,24 @@ html, body {
     box-sizing: border-box;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 570px;
+    gap: 15px;
 }
 
-/* all text in container */
+.textbox {
+    display: block;
+    margin: auto;
+    margin-top: 15px;
+    width: 35%;
+    height: 25px;
+    border-radius: 20px;
+    border: 1px solid #03487c;
+    padding: 10px;
+}
+
 .part {
-    width: 100vh;
+    width: 100%;
     height: 100%;
-    margin: 0 auto;
     border-radius: 25px;
     background-color: rgb(240 240 240);
     color: black;
@@ -135,10 +140,9 @@ html, body {
 }
 
     .part:hover {
-        color: red;
+        color: rgba(3, 72, 124, 0.8);
     }
 
-/* left container */    
 .header1 {
     margin: auto;
     width: 100%;
@@ -146,19 +150,51 @@ html, body {
 }
 
 .container {
-    width:fit-content;
-    margin: 0 auto;
+    width: 400px;
+    margin: auto;
 }
 
+.image-upload-section {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    height: auto;
+}
+
+.custom-file-upload {
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #f2f2f2;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+    margin: auto;
+    margin-top: 0px;
+}
+
+#imagePreview {
+    margin-top: 20px;
+}
+
+    #imagePreview img {
+        max-width: 100%;
+        max-height: 200px;
+        border-radius: 5px;
+    }
+
 .button {
-    width: 200px;
-    height: 50px;
+    width: 150px;
+    height: 35px;
     border-radius: 20px;
     cursor: pointer;
     border: none;
     background-color: rgba(3, 72, 124, 0.8);
     color: white;
-    font-weight: 1000;
+    font-weight: 700;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -167,18 +203,62 @@ html, body {
 }
 
     .button:hover {
-        background-color: red;
+        background-color: white;
         color: black;
         border: 2px solid #03487c;
     }
 
-.textbox {
-    display: block;
+.table-wrapper {
+    max-height: 200px;
+    overflow-y: auto;
+    width: 85%;
     margin: auto;
-    margin-top: 15px;
-    width: 90%;
-    height: 25px;
+    border: 1px solid #ddd;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    height: 100%;
+}
+
+td, th {
+    padding: 12px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #dadada;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+.button2 {
+    width: 35px;
+    height: 35px;
     border-radius: 20px;
-    border: 1px solid #03487c;
-    padding: 10px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    margin: auto;
+}
+
+    .button2:hover {
+        color: red;
+    }
+
+tr:hover {
+    background-color: rgba(3, 72, 124, 0.8);
+    color: white;
+}
+
+tr:nth-child(1) {
+    font-weight: bold;
 }

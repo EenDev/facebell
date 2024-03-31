@@ -45,7 +45,7 @@ api.post("/v1/account/register", async (req, res) => {
     //create new account
     //hash password 
     const password = await encrypt.hash(req.body.password);
-    const json = "{ \"friends\": [] }";
+    const json = "{ \"friends\": [], \"numbers\": [], \"history\": []}";
     
     try {
         await db.query(`INSERT INTO accounts (email, username, password, data) VALUES (?, ?, ?, ?)`, [req.body.email, req.body.username, password, json]);
@@ -93,6 +93,9 @@ api.post("/v1/account/login", async (req, res) => {
 api.delete("/v1/account/delete", async (req, res) => {
     //verify correct email and password
     console.log("delete request");
+    if(!req.body.email || !req.body.password || !req.body) {
+        return res.sendStatus(400);
+    }
     try { 
         const results = await db.query("SELECT * FROM accounts WHERE email = ?", [req.body.email]);
         const account = results[0];
@@ -261,6 +264,130 @@ api.delete("/v1/account/friend/remove", async (req, res) => {
 *
 */
 api.post("/v1/account/friend/list", async (req, res) => {
+    try {
+        //get id (email) from jwt
+        const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)
+        const email = jwt_result.id;
+
+        //check jwt validity
+        if(!jwt_result || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        //check if friend exists
+        //read user json
+        const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
+        const json = JSON.parse(data[0].data);
+
+        return res.json(json);
+    } catch (err) {
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
+/*  add phone numbers to an account
+*
+*   request requireds token, email, friend name, and a number  
+*
+*/
+api.post("/v1/account/phone/add", async (req, res) => {
+    try {
+        //extract email from jwt
+        const email = jwt.verify(req.body.token, process.env.JWT_SECRET).id;
+
+        //check jwt token validity 
+        if(!jwt.verify(req.body.token, process.env.JWT_SECRET) || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        //read user json
+        const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
+        const json = JSON.parse(data[0].data);
+
+        //add friend to json array
+        const element = {name:req.body.name, number:req.body.number};
+        json.numbers.push(element);
+
+        //update database
+        await db.query("UPDATE accounts SET data = ? WHERE email = ?", [JSON.stringify(json), req.body.email]);
+
+        return res.sendStatus(200);
+    } catch (err) {
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
+/*  removes phone numbers from an account
+*
+*   request requireds token, email, and friend name
+*
+*/
+api.delete("/v1/account/phone/remove", async (req, res) => {
+    try {
+        //get id (email) from jwt
+        const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)
+        const email = jwt_result.id;
+
+        //check jwt validity
+        if(!jwt_result || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        //check if friend exists
+        //read user json
+        const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
+        const json = JSON.parse(data[0].data);
+
+        //remove friend from list
+        const filtered_numbers = json.numbers.filter(number => number.name !== req.body.name);
+        json.numbers = filtered_numbers;
+
+        //update the database
+        await db.query("UPDATE accounts SET data = ? WHERE email = ?", [JSON.stringify(json), req.body.email]);
+        return res.sendStatus(200);
+    } catch (err) {
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
+
+/*  get list of phone numbers and names from an account
+*
+*   request requireds token and email
+*
+*/
+api.post("/v1/account/phone/list", async (req, res) => {
+    try {
+        //get id (email) from jwt
+        const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)
+        const email = jwt_result.id;
+
+        //check jwt validity
+        if(!jwt_result || email != req.body.email) {
+            return res.sendStatus(401);
+        }
+
+        //check if friend exists
+        //read user json
+        const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
+        const json = JSON.parse(data[0].data);
+
+        return res.json(json);
+    } catch (err) {
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
+/*  get visit history from an account
+*
+*   request requireds token and email
+*
+*/
+api.post("/v1/account/history", async (req, res) => {
     try {
         //get id (email) from jwt
         const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)

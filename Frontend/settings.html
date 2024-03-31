@@ -9,14 +9,16 @@
     <script src="https://kit.fontawesome.com/d0ae8a3991.js" crossorigin="anonymous"></script>
     <link href="settings.css" type="text/css" rel="stylesheet" />
 </head>
-<body onload="f()">
+<body onload="load_phone_numbers()">
     <form id="form1" runat="server">
         <div>
             <div class="menu">
 
                 <div class="title">
+                    
                     <h1 class="header">FACEBELL</h1>
                     <p class="text" id="time">12:17 PM</p>
+                
                 </div>
 
                 <div class="item-holder">
@@ -29,6 +31,24 @@
             </div>
 
             <div class="section">
+                <div class="part">
+                    <h1 id="header1" class="header1" style="margin-bottom: 10px; margin-top: 20px">ADD PHONE NUMBERS</h1>
+                    <h2 class="header1" style="margin-bottom: 20px;">FOR DOORBELL ALERTS</h2>
+                    <div class="input-holder" style="margin-bottom: 20px;">
+                        <input type="text" class="textbox" placeholder="NAME (JOHN SMITH)" id="name" required>
+                        <input type="number" class="textbox" placeholder="PHONE NUMBER (1234567890)" id="number" required>
+                    </div>
+                    <a class="button" onclick="add_phone_number()">SUBMIT</a>
+                    <div class="table-wrapper" style="margin-top: 20px;">
+                        <table id="myTable" name="table">
+                            <tr class="thead">
+                                <td>NAME</td>
+                                <td>PHONE NUMBER</td>
+                                <td>REMOVE</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
 
                 <div class="part">
                     <h1 id="header" class="header1" style="margin-bottom: 10px; margin-top: 100px">DELETE ACCOUNT</h1>
@@ -42,12 +62,10 @@
                                 <input type="password" class="textbox" id="password" placeholder="PASSWORD" required/>
                             </div>
 
-                            <a class="button" onclick="delete_account()" style="margin-top: 50px;">Yes, Delete my Account</a>
-                            <div class="table-wrapper">
+                            <a class="button" onclick="delete_account()" style="margin-top: 50px;">Delete my Account</a>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </form>

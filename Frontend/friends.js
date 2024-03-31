@@ -31,10 +31,15 @@ const token = localStorage.getItem("token");
 
 let headers1 = new Headers();
 
-headers1.append('Content-Type', 'application/json');
-headers1.append('Origin','http://localhost:3000');
+let hostname = location.hostname;
 
-fetch("http://localhost:3000/v1/account/friend/list", {
+if(!hostname) 
+hostname = "localhost"
+
+headers1.append('Content-Type', 'application/json');
+headers1.append('Origin',`http://${hostname}:3000`);
+
+fetch(`http://${hostname}:3000/v1/account/friend/list`, {
     method: "POST",
     mode: "cors",
     body: JSON.stringify({
@@ -66,12 +71,17 @@ function add_friend() {
     const email = localStorage.getItem("email");
     const token = localStorage.getItem("token");
 
-    let headersf = new Headers();
+    let headers = new Headers();
 
-    headersf.append('Content-Type', 'application/json');
-    headersf.append('Origin','http://localhost:3000');
+    let hostname = location.hostname;
 
-    fetch("http://localhost:3000/v1/account/friend/add", {
+    if(!hostname) 
+        hostname = "localhost"
+
+    headers.append('Content-Type', 'application/json');
+    headers.append('Origin',`http://${hostname}:3000`);
+
+    fetch(`http://${hostname}:3000/v1/account/friend/add`, {
         method: "POST",
         mode: "cors",
         body: JSON.stringify({
@@ -80,7 +90,7 @@ function add_friend() {
             "name": name,
             "base64": data
         }),
-        headers: headersf
+        headers: headers
     }).then(() => {
         location.reload();
     });
@@ -92,10 +102,15 @@ function delete_friend(id) {
 
     let headers2 = new Headers();
 
-    headers2.append('Content-Type', 'application/json');
-    headers2.append('Origin','http://localhost:3000');
+    let hostname = location.hostname;
 
-    fetch("http://localhost:3000/v1/account/friend/remove", {
+    if(!hostname) 
+        hostname = "localhost"
+
+    headers2.append('Content-Type', 'application/json');
+    headers2.append('Origin',`http://${hostname}:3000`);
+
+    fetch(`http://${hostname}:3000/v1/account/friend/remove`, {
     method: "DELETE",
     mode: "cors",
     body: JSON.stringify({
@@ -103,7 +118,7 @@ function delete_friend(id) {
         "token": token,
         "name" : id
     }),
-    headers: headers1
+    headers: headers2
 }).then(() => {
     location.reload();
 });

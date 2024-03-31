@@ -5,10 +5,15 @@ function register() {
 
     let headers = new Headers();
 
-    headers.append('Content-Type', 'application/json');
-    headers.append('Origin','http://localhost:3000');
+    let hostname = location.hostname;
+    
+    if(!hostname) 
+        hostname = "localhost"
 
-    fetch("http://localhost:3000/v1/account/register", {
+    headers.append('Content-Type', 'application/json');
+    headers.append('Origin',`http://${hostname}:3000`);
+
+    fetch(`http://${hostname}:3000/v1/account/register`, {
         method: "POST",
         mode: "cors",
         body: JSON.stringify({
