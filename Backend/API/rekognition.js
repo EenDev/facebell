@@ -52,6 +52,8 @@ async function check_face(path) {
             // Results is an array consisting of messages collected during execution
             console.log('results: %j', results);
         }).then(messages=>{
+            console.log('results: %j', messages);
+
             // results is an array consisting of messages collected during execution
             switch(messages[0]) {
                 case "0":
@@ -69,6 +71,7 @@ async function check_face(path) {
                     break;
                 default:
                     console.log("Error with Rekognition");
+                    console.log('results: %j', messages);
                     break;
             }
         });
@@ -179,7 +182,7 @@ async function alert_number(number, name) {
 
     client.messages
     .create({
-        body: `${name} is at your door.`,
+        body: `${name.replace('.', ' ')} is at your door.`,
         from: '+13658006098',
         to: '+1' + number
         })

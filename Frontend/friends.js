@@ -26,47 +26,53 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 */
 
-const email = localStorage.getItem("email");
-const token = localStorage.getItem("token");
+function load_friends() {
+    const email = localStorage.getItem("email");
+    const token = localStorage.getItem("token");
 
-let headers1 = new Headers();
+    let headers1 = new Headers();
 
-let hostname = location.hostname;
+    let hostname = location.hostname;
 
-if(!hostname) 
-hostname = "localhost"
+    if(!hostname) 
+    hostname = "localhost"
 
-headers1.append('Content-Type', 'application/json');
-headers1.append('Origin',`http://${hostname}:3000`);
+    headers1.append('Content-Type', 'application/json');
+    headers1.append('Origin',`http://${hostname}:3000`);
 
-fetch(`http://${hostname}:3000/v1/account/friend/list`, {
-    method: "POST",
-    mode: "cors",
-    body: JSON.stringify({
-        "email": email,
-        "token": token
-    }),
-    headers: headers1
-}).then((response) => response.json())
-.then((responseJson) => {
-    var table = document.getElementById("myTable");
-    
-    for(var friend in responseJson.friends) {
-        console.log(responseJson.friends[friend].name);
+    fetch(`http://${hostname}:3000/v1/account/friend/list`, {
+        method: "POST",
+        mode: "cors",
+        body: JSON.stringify({
+            "email": email,
+            "token": token
+        }),
+        headers: headers1
+    }).then((response) => response.json())
+    .then((responseJson) => {
+        var table = document.getElementById("myTable");
+        
+        for(var friend in responseJson.friends) {
+            console.log(responseJson.friends[friend].name);
 
-        let row = table.insertRow(-1);
-        row.setAttribute("id", responseJson.friends[friend].name)
-        let cell1 = row.insertCell(0).appendChild(document.createTextNode(responseJson.friends[friend].name));
-        let cell2 = row.insertCell(1);
-        cell2.innerHTML = "<a onclick=\"delete_friend(\'"+ responseJson.friends[friend].name +"\')\" class=\"button2\"><i class=\"fa-regular fa-circle-xmark\"></i></a>";
-    }
-});
+            const name = String(responseJson.friends[friend].name).replace('.', ' ');
+
+            let row = table.insertRow(-1);
+            row.setAttribute("id", responseJson.friends[friend].name)
+            let cell1 = row.insertCell(0).appendChild(document.createTextNode(name));
+            let cell2 = row.insertCell(1);
+            cell2.innerHTML = "<a onclick=\"delete_friend(\'"+ responseJson.friends[friend].name +"\')\" class=\"button2\"><i class=\"fa-regular fa-circle-xmark\"></i></a>";
+        }
+    });
+}
 
 function add_friend() {
     let image = document.getElementById("image-to-send");
     const data = image.getAttribute("src").split(',')[1];
 
-    const name = document.getElementById("name").value;
+    const name = String(document.getElementById("name").value).replace(' ', '.');   
+
+    console.log(name);
 
     const email = localStorage.getItem("email");
     const token = localStorage.getItem("token");

@@ -13,12 +13,11 @@ try:
 
             # code to upload image from images array to s3 bucket (amazon database)      
             _file = open(arg1,'rb')
-            object = s3.Object('apsc103images', 'index/' + arg2)
+            object = s3.Object('apsc103bucket', 'index/' + arg2 + '.png')
             ret = object.put(
                   Body=_file,
                   Metadata={
-                        'FullName':arg1,
-                        'Path':arg1
+                        'FullName':arg2
                   }
             )
             # test if successful
