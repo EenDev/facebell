@@ -17,7 +17,7 @@ try:
     image_binary = stream.getvalue()
 
     response = rekognition.search_faces_by_image(
-            CollectionId='apsc103collection',
+            CollectionId='facebellcollection',
             Image={'Bytes':image_binary}                                       
             )
 
@@ -26,7 +26,7 @@ try:
         #print (match['Face']['FaceId'],match['Face']['Confidence'])
             
         face = dynamodb.get_item(
-            TableName='apsc103table',  
+            TableName='face_recogition',  
             Key={'RekognitionId': {'S': match['Face']['FaceId']}}
             )
         

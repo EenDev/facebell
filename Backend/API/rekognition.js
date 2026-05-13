@@ -85,7 +85,7 @@ async function know_person(name) {
 
     for(var i in results) {
         const json = JSON.parse(results[i].data);
-        const email = JSON.parse(results[i].email);
+        const email = results[i].email;
 
         console.log(email);
 
@@ -123,13 +123,13 @@ async function know_person(name) {
             console.log("Histories succesfully updated");
         } else {
             for(var j in number_array) {
-                await alert_number(number_array[j], "UKNOWN");
+                await alert_number(number_array[j], "UNKNOWN");
             }
 
             const time = new Date();
 
             //add friend to json array
-            const element = {name:"UKNOWN", time:time.toLocaleString("en-US", {dateStyle: "short", timeStyle:"short"})};
+            const element = {name:"UNKNOWN", time:time.toLocaleString("en-US", {dateStyle: "short", timeStyle:"short"})};
             json.history.push(element);
 
             //update database
@@ -157,13 +157,13 @@ async function unknown_person() {
         console.log(number_array);
 
         for(var j in number_array) {
-            await alert_number(number_array[j], "UKNOWN");
+            await alert_number(number_array[j], "UNKNOWN");
         }
 
         const time = new Date();
 
         //add friend to json array
-        const element = {name:"UKNOWN", time:time.toLocaleString("en-US", {dateStyle: "short", timeStyle:"short"})};
+        const element = {name:"UNKNOWN", time:time.toLocaleString("en-US", {dateStyle: "short", timeStyle:"short"})};
         json.history.push(element);
 
         //update database

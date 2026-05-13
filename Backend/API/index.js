@@ -286,6 +286,48 @@ api.post("/v1/account/friend/list", async (req, res) => {
     }
 });
 
+/*  get image for friend
+*
+*   request requireds token and email and friend name
+*
+*/
+api.post("/v1/account/friend/photo", async (req, res) => {
+    try {
+        //get id (email) from jwt
+        const jwt_result = jwt.verify(req.body.token, process.env.JWT_SECRET)
+        const email = jwt_result.id;
+
+        //check jwt validity
+        if(!jwt_result || email != req.body.email || !req.body.name) {
+            return res.sendStatus(401);
+        }
+
+        //check if friend exists
+        //read user json
+        const data = await db.query("SELECT data FROM accounts WHERE email = ?", [req.body.email]);
+        const json = JSON.parse(data[0].data);
+
+        let path = '';
+
+        for(var friend in json.friends) {
+            if(json.friends[friend].name == req.body.name) {
+                path = json.friends[friend].path;
+            }
+        }
+
+        const base64 = fs.readFileSync(path, 'base64');
+
+        const resJson = {
+            base64: String(base64)
+        };
+
+        return res.json(resJson);
+    } catch (err) {
+        console.log(err);
+        return res.sendStatus(500);
+    }
+});
+
 /*  add phone numbers to an account
 *
 *   request requireds token, email, friend name, and a number  

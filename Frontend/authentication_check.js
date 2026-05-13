@@ -1,8 +1,8 @@
 function updateTime() {
     const now = new Date();
 
-    let hour = now.getHours();
-    let minute = now.getMinutes();
+    let hour = now.getHours().toLocaleString('en-US', {minimumIntegerDigits: 2, useGrouping:false});
+    let minute = now.getMinutes().toLocaleString('en-US', {minimumIntegerDigits: 2, useGrouping:false});
 
     let time = hour + ':' + minute
 
